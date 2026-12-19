@@ -75,7 +75,7 @@ Gunakan pola prompt ringkas ini agar kedua agen selalu sinkron tanpa meledakkan 
 ---
 
 ### Fase 3 — Kerangka Workspace Notion.so & Quick Find (`Ctrl+K`)
-- [ ] **T-3.1 — Komponen Blade Reusable (DRY):** Buat `<x-alert />`, `<x-badge />`, `<x-confirm-modal />`, `<x-empty-state />`, `<x-view-switcher />`, dan `<x-command-palette />` di `resources/views/components/`.
+- [x] **T-3.1 — Komponen Blade Reusable (DRY):** Buat `<x-alert />`, `<x-badge />`, `<x-confirm-modal />`, `<x-empty-state />`, `<x-view-switcher />`, dan `<x-command-palette />` di `resources/views/components/`.
 - [ ] **T-3.2 — `SidebarComposer` & Layout 3-Zona (`app.blade.php`):** Buat `ViewServiceProvider` + `SidebarComposer` (eager-load ringan: daftar disematkan, pohon mata kuliah, 5 catatan terakhir dibuka). Bangun `resources/views/components/sidebar.blade.php` dan `resources/views/layouts/app.blade.php` dengan drawer mobile, collapsible desktop, breadcrumb topbar, indikator status koneksi, serta toggle mode gelap.
   - *Guardrail:* Pastikan **nol** kueri DB di file `.blade.php`.
 - [ ] **T-3.3 — [TDD] `GlobalSearchService` & Endpoint `Ctrl+K`:** Tulis `tests/Feature/SearchTest.php` (isolasi user, pencarian lintas 5 entitas, input kosong menampilkan pinned/recent), lalu implementasikan `GlobalSearchService`, `SearchController@quick`, dan `resources/js/command-palette.js` (shortcut `Ctrl+K`/`Cmd+K`, navigasi panah + `Enter`, `Esc`).
