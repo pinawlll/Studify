@@ -53,7 +53,7 @@ Gunakan pola prompt ringkas ini agar kedua agen selalu sinkron tanpa meledakkan 
   - *Verifikasi:* `php artisan migrate:fresh` berjalan tanpa error.
 - [x] **T-1.3 — Model Eloquent, Casts & Relasi:** Implementasikan `User`, `Course`, `Note`, `Task`, `TaskChecklist`, `Schedule`, dan `Material` dengan `$fillable` eksplisit, casts Enum/boolean/datetime, relasi lengkap, serta scope `scopeOwnedBy($query, User $user)`.
 - [x] **T-1.4 — Policy Otorisasi (Anti-IDOR):** Buat `CoursePolicy`, `NotePolicy`, `TaskPolicy`, `SchedulePolicy`, dan `MaterialPolicy` serta daftarkan/pastikan auto-discovery aktif. Seluruh aksi `view/update/delete/download` wajib memverifikasi `$user->id === $model->user_id`.
-- [ ] **T-1.5 — Factory & `StudifyDemoSeeder` Kampus:** Buat factory untuk seluruh model dan seeder demo lokal (akun mahasiswa uji non-produksi dengan kredensial hanya di seeder lokal, 4 contoh mata kuliah, beberapa catatan berhierarki, tugas individu/kelompok + checklist, jadwal kuliah/ujian/UKM, dan tautan materi).
+- [x] **T-1.5 — Factory & `StudifyDemoSeeder` Kampus:** Buat factory untuk seluruh model dan seeder demo lokal (akun mahasiswa uji non-produksi dengan kredensial hanya di seeder lokal, 4 contoh mata kuliah, beberapa catatan berhierarki, tugas individu/kelompok + checklist, jadwal kuliah/ujian/UKM, dan tautan materi).
   - *Catatan Keamanan:* Jangan gunakan password lemah di lingkungan produksi; seeder demo hanya untuk pengujian lokal.
   - *Verifikasi:* `php artisan migrate:fresh --seed` berhasil dan data tampil teratur di MySQL.
 - [ ] **EXIT GATE FASE 1:** Tinjauan skema DB, indeks, `$fillable`, dan kebijakan `ON DELETE SET NULL`.
