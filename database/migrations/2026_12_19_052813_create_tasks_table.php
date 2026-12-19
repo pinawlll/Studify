@@ -20,6 +20,7 @@ return new class extends Migration
             $table->enum('task_type', ['individu', 'kelompok'])->default('individu');
             $table->string('group_members', 255)->nullable();
             $table->unsignedTinyInteger('position')->default(0);
+            $table->boolean('is_pinned')->default(false);
             $table->enum('priority', ['low', 'medium', 'high'])->default('medium');
             $table->enum('status', ['todo', 'in_progress', 'done'])->default('todo');
             $table->dateTime('due_at')->nullable();

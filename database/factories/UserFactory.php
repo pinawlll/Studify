@@ -27,6 +27,12 @@ class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
+            'nim' => fake()->unique()->numerify('20#####'),
+            'prodi' => 'Teknik Informatika',
+            'fakultas' => 'Sains dan Teknologi',
+            'current_semester' => 5,
+            'theme_preference' => 'light',
+            'sidebar_collapsed' => false,
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
