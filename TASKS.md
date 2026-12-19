@@ -35,15 +35,15 @@ Gunakan pola prompt ringkas ini agar kedua agen selalu sinkron tanpa meledakkan 
 ## 3. Daftar Tugas Berurutan (*Sprint Backlog*)
 
 ### Fase 0 — Audit Lingkungan & Persiapan Proyek
-- [ ] **T-0.1 — Audit Lingkungan Lokal:** Periksa versi PHP (`php -v`), Composer (`composer -V`), ekstensi PHP wajib (`mbstring`, `pdo_mysql`, `fileinfo`, `openssl`, `xml`, `curl`), Node/NPM, dan koneksi MySQL XAMPP.
+- [x] **T-0.1 — Audit Lingkungan Lokal:** Periksa versi PHP (`php -v`), Composer (`composer -V`), ekstensi PHP wajib (`mbstring`, `pdo_mysql`, `fileinfo`, `openssl`, `xml`, `curl`), Node/NPM, dan koneksi MySQL XAMPP.
   - *Verifikasi:* Output versi & ekstensi terkonfirmasi tanpa error.
-- [ ] **T-0.2 — Inisialisasi Proyek Laravel & Git:** Buat proyek Laravel `studify`, salin keempat berkas Markdown (`REQUIREMENTS.md`, `ARCHITECTURE.md`, `RULES.md`, `TASKS.md`) ke root proyek, inisialisasi `.gitignore` (pastikan `.env` & `storage/app/private` terabaikan), dan atur `.env` untuk database MySQL `studify` (UTF-8 `utf8mb4`).
+- [x] **T-0.2 — Inisialisasi Proyek Laravel & Git:** Buat proyek Laravel `studify`, salin keempat berkas Markdown (`REQUIREMENTS.md`, `ARCHITECTURE.md`, `RULES.md`, `TASKS.md`) ke root proyek, inisialisasi `.gitignore` (pastikan `.env` & `storage/app/private` terabaikan), dan atur `.env` untuk database MySQL `studify` (UTF-8 `utf8mb4`).
   - *Target:* `composer.json`, `.env.example`, `.gitignore`, koneksi DB diuji.
   - *Verifikasi:* `php artisan migrate:status` terhubung ke MySQL.
-- [ ] **T-0.3 — Konfigurasi Frontend Ringan (Tailwind + Alpine.js + Vite):** Siapkan token warna ala Notion.so di `resources/css/app.css` (mode terang & mode gelap, aksen `#0F766E`), instal Alpine.js bila belum tersedia, dan pastikan pipeline `npm run build` berjalan mulus.
+- [x] **T-0.3 — Konfigurasi Frontend Ringan (Tailwind + Alpine.js + Vite):** Siapkan token warna ala Notion.so di `resources/css/app.css` (mode terang & mode gelap, aksen `#0F766E`), instal Alpine.js bila belum tersedia, dan pastikan pipeline `npm run build` berjalan mulus.
   - *Target:* `package.json`, `vite.config.js`, `resources/css/app.css`, `resources/js/app.js`.
   - *Verifikasi:* `npm run build` sukses & `php artisan test` baseline hijau.
-- [ ] **EXIT GATE FASE 0:** Persetujuan manusia atas lingkungan, struktur awal, dan baseline test.
+- [x] **EXIT GATE FASE 0:** Persetujuan manusia atas lingkungan, struktur awal, dan baseline test.
 
 ---
 
