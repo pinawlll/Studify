@@ -13,8 +13,15 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+            $table->string('name', 120);
+            $table->string('email', 150)->unique();
+            $table->string('nim', 30)->nullable()->unique();
+            $table->string('prodi', 100)->nullable();
+            $table->string('fakultas', 120)->nullable();
+            $table->unsignedTinyInteger('current_semester')->nullable();
+            $table->string('avatar_path', 255)->nullable();
+            $table->enum('theme_preference', ['light', 'dark'])->default('light');
+            $table->boolean('sidebar_collapsed')->default(false);
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
