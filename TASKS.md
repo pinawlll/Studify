@@ -56,19 +56,19 @@ Gunakan pola prompt ringkas ini agar kedua agen selalu sinkron tanpa meledakkan 
 - [x] **T-1.5 — Factory & `StudifyDemoSeeder` Kampus:** Buat factory untuk seluruh model dan seeder demo lokal (akun mahasiswa uji non-produksi dengan kredensial hanya di seeder lokal, 4 contoh mata kuliah, beberapa catatan berhierarki, tugas individu/kelompok + checklist, jadwal kuliah/ujian/UKM, dan tautan materi).
   - *Catatan Keamanan:* Jangan gunakan password lemah di lingkungan produksi; seeder demo hanya untuk pengujian lokal.
   - *Verifikasi:* `php artisan migrate:fresh --seed` berhasil dan data tampil teratur di MySQL.
-- [ ] **EXIT GATE FASE 1:** Tinjauan skema DB, indeks, `$fillable`, dan kebijakan `ON DELETE SET NULL`.
+- [x] **EXIT GATE FASE 1:** Tinjauan skema DB, indeks, `$fillable`, dan kebijakan `ON DELETE SET NULL`.
 
 ---
 
 ### Fase 2 — Autentikasi, Rate Limiting & Update Biodata (`FR-01`, `FR-02`)
-- [ ] **T-2.1 — [TDD] Feature Test Autentikasi & Biodata:** Tulis `tests/Feature/AuthTest.php` dan `tests/Feature/ProfileTest.php` mencakup:
+- [x] **T-2.1 — [TDD] Feature Test Autentikasi & Biodata:** Tulis `tests/Feature/AuthTest.php` dan `tests/Feature/ProfileTest.php` mencakup:
   - Login valid → redirect `/dashboard` (Tabel 1 #1).
   - Login salah → pesan eksak **`"User/Password Tidak Sesuai"`** (Tabel 1 #2).
   - Rate limit login, registrasi valid/duplikat email, logout regenerasi token.
   - Akses `/dashboard` tanpa login → redirect `/login`.
   - Update biodata, ganti tema, ubah password (tolak password lama salah).
-- [ ] **T-2.2 — `AuthController`, Form Requests & Views Minimalis:** Implementasikan `LoginRequest`, `RegisterRequest`, `AuthController` (sesuai `RULES.md` §5: `session()->regenerate()`), route dengan `throttle:5,1`, serta halaman `layouts/guest.blade.php`, `auth/login.blade.php`, dan `auth/register.blade.php` bergaya bersih ala Notion.
-- [ ] **T-2.3 — `ProfileController` (`<<extend>>` Update Biodata):** Implementasikan `UpdateProfileRequest`, `UpdatePasswordRequest`, endpoint `PATCH /profile/preferences` (simpan tema terang/gelap & state sidebar), dan view `profile/edit.blade.php`.
+- [x] **T-2.2 — `AuthController`, Form Requests & Views Minimalis:** Implementasikan `LoginRequest`, `RegisterRequest`, `AuthController` (sesuai `RULES.md` §5: `session()->regenerate()`), route dengan `throttle:5,1`, serta halaman `layouts/guest.blade.php`, `auth/login.blade.php`, dan `auth/register.blade.php` bergaya bersih ala Notion.
+- [x] **T-2.3 — `ProfileController` (`<<extend>>` Update Biodata):** Implementasikan `UpdateProfileRequest`, `UpdatePasswordRequest`, endpoint `PATCH /profile/preferences` (simpan tema terang/gelap & state sidebar), dan view `profile/edit.blade.php`.
   - *Verifikasi:* `php artisan test --filter="AuthTest|ProfileTest"` lulus seluruhnya.
 - [ ] **EXIT GATE FASE 2:** Uji manual kasus #1–#5 Matriks *Black Box* + tinjauan keamanan sesi/CSRF.
 
