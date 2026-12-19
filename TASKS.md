@@ -48,10 +48,10 @@ Gunakan pola prompt ringkas ini agar kedua agen selalu sinkron tanpa meledakkan 
 ---
 
 ### Fase 1 — Database, Enum, Model, Policy & Seeder Demo
-- [ ] **T-1.1 — Buat PHP Enums:** Buat `TaskType`, `TaskPriority`, `TaskStatus`, `ScheduleCategory`, dan `MaterialCategory` di `app/Enums/` lengkap dengan label Bahasa Indonesia & kelas badge warna.
-- [ ] **T-1.2 — Migrasi Skema 7 Tabel Utama:** Perbarui migrasi `users` (`nim`, `prodi`, `fakultas`, `current_semester`, `avatar_path`, `theme_preference`, `sidebar_collapsed`) dan buat migrasi untuk `courses`, `notes` (termasuk `parent_note_id` self-ref & `softDeletes`), `tasks`, `task_checklists`, `schedules`, dan `materials` lengkap dengan FK (`cascade`/`nullOnDelete`) dan indeks sesuai `ARCHITECTURE.md` §6.
+- [x] **T-1.1 — Buat PHP Enums:** Buat `TaskType`, `TaskPriority`, `TaskStatus`, `ScheduleCategory`, dan `MaterialCategory` di `app/Enums/` lengkap dengan label Bahasa Indonesia & kelas badge warna.
+- [x] **T-1.2 — Migrasi Skema 7 Tabel Utama:** Perbarui migrasi `users` (`nim`, `prodi`, `fakultas`, `current_semester`, `avatar_path`, `theme_preference`, `sidebar_collapsed`) dan buat migrasi untuk `courses`, `notes` (termasuk `parent_note_id` self-ref & `softDeletes`), `tasks`, `task_checklists`, `schedules`, dan `materials` lengkap dengan FK (`cascade`/`nullOnDelete`) dan indeks sesuai `ARCHITECTURE.md` §6.
   - *Verifikasi:* `php artisan migrate:fresh` berjalan tanpa error.
-- [ ] **T-1.3 — Model Eloquent, Casts & Relasi:** Implementasikan `User`, `Course`, `Note`, `Task`, `TaskChecklist`, `Schedule`, dan `Material` dengan `$fillable` eksplisit, casts Enum/boolean/datetime, relasi lengkap, serta scope `scopeOwnedBy($query, User $user)`.
+- [x] **T-1.3 — Model Eloquent, Casts & Relasi:** Implementasikan `User`, `Course`, `Note`, `Task`, `TaskChecklist`, `Schedule`, dan `Material` dengan `$fillable` eksplisit, casts Enum/boolean/datetime, relasi lengkap, serta scope `scopeOwnedBy($query, User $user)`.
 - [ ] **T-1.4 — Policy Otorisasi (Anti-IDOR):** Buat `CoursePolicy`, `NotePolicy`, `TaskPolicy`, `SchedulePolicy`, dan `MaterialPolicy` serta daftarkan/pastikan auto-discovery aktif. Seluruh aksi `view/update/delete/download` wajib memverifikasi `$user->id === $model->user_id`.
 - [ ] **T-1.5 — Factory & `StudifyDemoSeeder` Kampus:** Buat factory untuk seluruh model dan seeder demo lokal (akun mahasiswa uji non-produksi dengan kredensial hanya di seeder lokal, 4 contoh mata kuliah, beberapa catatan berhierarki, tugas individu/kelompok + checklist, jadwal kuliah/ujian/UKM, dan tautan materi).
   - *Catatan Keamanan:* Jangan gunakan password lemah di lingkungan produksi; seeder demo hanya untuk pengujian lokal.
