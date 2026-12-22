@@ -8,27 +8,23 @@ use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
-    protected GlobalSearchService $search;
-
-    public function __construct(GlobalSearchService $search)
-    {
-        $this->search = $search;
-    }
+    public function __construct(private readonly GlobalSearchService $search) {}
 
     /**
-     * Quick search endpoint for Ctrl+K palette.
+     * Endpoint pencarian cepat lintas modul (Ctrl+K) terisolasi per user.
      */
     public function quick(Request $request): JsonResponse
     {
-        $query = $request->query('q', '');
-        $limit = (int) $request->query('limit', 20);
-        
-        $results = $this->search->search($query, $limit);
+        $query = (string) $request->query('q', '');
+        $limit = (int) $request->query('limit', 5);
+
+        $data = $this->search->searchForUser($request->user(), $query, $limit);
 
         return response()->json([
             'query' => $query,
-            'count' => $results->count(),
-            'results' => $results,
+            'count' => $data['results']->count(),
+            'results' => $data['results']->values(),
+            'grouped' => $data['grouped'],
         ]);
     }
 }

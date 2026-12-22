@@ -27,7 +27,7 @@ enum MaterialCategory: string
     {
         return match ($this) {
             self::Slide => 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
-            self::Modul => 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300',
+            self::Modul => 'bg-[#efe8dd] text-[#25344F] dark:bg-[#35496b] dark:text-[#D5B893]',
             self::Jurnal => 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300',
             self::Video => 'bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300',
             self::Referensi => 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',

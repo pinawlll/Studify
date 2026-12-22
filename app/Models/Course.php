@@ -25,6 +25,7 @@ class Course extends Model
     public function tasks(): HasMany { return $this->hasMany(Task::class); }
     public function schedules(): HasMany { return $this->hasMany(Schedule::class); }
     public function materials(): HasMany { return $this->hasMany(Material::class); }
+    public function studyPlans(): HasMany { return $this->hasMany(StudyPlan::class); }
 
     public function scopeOwnedBy($query, $user) { return $query->where('user_id', $user->id); }
 }

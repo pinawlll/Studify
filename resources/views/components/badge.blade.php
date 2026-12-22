@@ -1,40 +1,34 @@
-@props(['type' => 'default', 'status' => null])
+@props(['variant' => 'neutral', 'status' => null, 'label' => null])
 
 @php
-    $statusLabels = [
-        'draft' => ['label' => 'Draft', 'class' => 'bg-gray-100 text-gray-800'],
-        'in_progress' => ['label' => 'In Progress', 'class' => 'bg-blue-100 text-blue-800'],
-        'review' => ['label' => 'Review', 'class' => 'bg-yellow-100 text-yellow-800'],
-        'completed' => ['label' => 'Completed', 'class' => 'bg-green-100 text-green-800'],
-        'archived' => ['label' => 'Archived', 'class' => 'bg-slate-100 text-slate-800'],
-        'urgent' => ['label' => 'Urgent', 'class' => 'bg-red-100 text-red-800'],
-        'normal' => ['label' => 'Normal', 'class' => 'bg-slate-100 text-slate-800'],
+    $statusMap = [
+        'todo'        => ['label' => 'Belum Dikerjakan', 'class' => 'bg-bg-surface-hover text-text-muted dark:bg-dark-surface-hover dark:text-dark-text-muted'],
+        'in_progress' => ['label' => 'Sedang Dikerjakan', 'class' => 'bg-amber-50 text-amber-800 border border-amber-200/70 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50'],
+        'done'        => ['label' => 'Selesai', 'class' => 'bg-emerald-50 text-emerald-800 border border-emerald-200/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50'],
+        'low'         => ['label' => 'Rendah', 'class' => 'bg-bg-surface-hover text-text-muted dark:bg-dark-surface-hover dark:text-dark-text-muted'],
+        'medium'      => ['label' => 'Sedang', 'class' => 'bg-amber-50 text-amber-800 border border-amber-200/70 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50'],
+        'high'        => ['label' => 'Tinggi', 'class' => 'bg-red-50 text-red-700 border border-red-200/70 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800/50'],
     ];
 
-    $defaultTypes = [
-        'default' => ['class' => 'bg-slate-100 text-slate-800', 'label' => null],
-        'primary' => ['class' => 'bg-primary-100 text-primary-800', 'label' => null],
-        'secondary' => ['class' => 'bg-secondary-100 text-secondary-800', 'label' => null],
-        'success' => ['class' => 'bg-green-100 text-green-800', 'label' => null],
-        'danger' => ['class' => 'bg-red-100 text-red-800', 'label' => null],
-        'warning' => ['class' => 'bg-yellow-100 text-yellow-800', 'label' => null],
-        'info' => ['class' => 'bg-blue-100 text-blue-800', 'label' => null],
+    $variantMap = [
+        'neutral' => 'bg-bg-surface-hover text-text-muted dark:bg-dark-surface-hover dark:text-dark-text-muted',
+        'teal'    => 'bg-accent-soft text-[#25344F] border border-[#D5B893]/70 dark:bg-[#35496b] dark:text-[#D5B893] dark:border-[#D5B893]/40',
+        'success' => 'bg-emerald-50 text-emerald-900 border border-emerald-200/70 dark:bg-emerald-950/40 dark:text-emerald-200 dark:border-emerald-800/50',
+        'warning' => 'bg-[#f5ede3] text-[#6F4D38] border border-[#D5B893]/80 dark:bg-[#493729]/60 dark:text-[#D5B893] dark:border-[#D5B893]/40',
+        'danger'  => 'bg-[#f8eaeb] text-[#632024] border border-[#632024]/25 dark:bg-[#632024]/40 dark:text-[#f2b8bc] dark:border-[#e28b8f]/35',
     ];
 
-    if ($status && isset($statusLabels[$status])) {
-        $label = $statusLabels[$status]['label'];
-        $class = $statusLabels[$status]['class'];
-    } elseif (isset($defaultTypes[$type])) {
-        $label = $defaultTypes[$type]['label'] ?? null;
-        $class = $defaultTypes[$type]['class'];
+    if ($status && isset($statusMap[$status])) {
+        $text = $label ?? $statusMap[$status]['label'];
+        $badgeClass = $statusMap[$status]['class'];
     } else {
-        $label = $slot->isEmpty() ? null : $slot;
-        $class = 'bg-slate-100 text-slate-800';
+        $text = $label ?? ($slot->isNotEmpty() ? $slot : null);
+        $badgeClass = $variantMap[$variant] ?? $variantMap['neutral'];
     }
 @endphp
 
-@unless($label === null)
-    <span {{ $attributes->merge(['class' => [$class, 'px-2 py-0.5 text-xs font-medium rounded', $attributes->get('class', [])]]) }}>
-        {{ $label ?? $slot }}
+@if($text)
+    <span {{ $attributes->merge(['class' => "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium {$badgeClass}"]) }}>
+        {{ $text }}
     </span>
-@endunless
+@endif

@@ -11,47 +11,332 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* Token Warna — Mode Terang (Default) */
-    --color-bg-canvas: #ffffff;
-    --color-bg-sidebar: #f7f7f5;
-    --color-bg-surface-hover: #efefed;
-    --color-border-subtle: #e9e9e7;
-    --color-text-primary: #37352f;
-    --color-text-muted: #787774;
-    --color-accent-campus: #0f766e;
-    --color-accent-campus-hover: #0b5c56;
-    --color-status-danger: #dc2626;
-    --color-status-warning: #d97706;
-    --color-status-success: #059669;
+    /* Academic Editorial Palette — Light Mode */
+    --color-bg-canvas: #fbf9f6;
+    --color-bg-sidebar: #f3efea;
+    --color-bg-surface-hover: #e9e2d8;
+    --color-border-subtle: #dfd6c9;
+    --color-text-primary: #25344f;
+    --color-text-muted: #617891;
+    --color-accent-campus: #25344f;
+    --color-accent-campus-hover: #1b263b;
+    --color-accent-soft: #efe8dd;
+    --color-accent-tan: #d5b893;
+    --color-accent-coffee: #6f4d38;
+    --color-accent-caput: #632024;
+    --color-status-danger: #632024;
+    --color-status-warning: #6f4d38;
+    --color-status-success: #2f5e4e;
 
-    /* Token Warna — Mode Gelap (Dark) */
-    --color-dark-canvas: #191919;
-    --color-dark-sidebar: #202020;
-    --color-dark-surface-hover: #2c2c2c;
-    --color-dark-border-subtle: #2f2f2f;
-    --color-dark-text-primary: #e8e8e6;
-    --color-dark-text-muted: #9b9a97;
-    --color-dark-accent-campus: #2dd4bf;
-    --color-dark-status-danger: #f87171;
-    --color-dark-status-warning: #fbbf24;
-    --color-dark-status-success: #34d399;
+    /* Academic Editorial Palette — Dark Mode (Dark Charcoal Navy) */
+    --color-dark-canvas: #171c26;
+    --color-dark-sidebar: #1d2633;
+    --color-dark-topbar: #202b3a;
+    --color-dark-card: #293545;
+    --color-dark-surface-hover: #324052;
+    --color-dark-border-subtle: #3b4655;
+    --color-dark-text-primary: #f0eef3;
+    --color-dark-text-muted: #c7ced8;
+    --color-dark-accent-campus: #d5b893;
+    --color-dark-status-danger: #e28b8f;
+    --color-dark-status-warning: #d5b893;
+    --color-dark-status-success: #8ec5ad;
 }
 
-html {
-    font-family: var(--font-sans);
+@keyframes studifyFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-body {
-    background-color: var(--color-bg-canvas);
-    color: var(--color-text-primary);
+@keyframes studifyShimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
 }
 
-.dark body {
-    background-color: var(--color-dark-canvas);
-    color: var(--color-dark-text-primary);
+@keyframes studifyAuroraDrift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(14px, -10px, 0) scale(1.04);
+    }
+    100% {
+        transform: translate3d(-10px, 8px, 0) scale(1);
+    }
 }
 
-/* Mode gelap diterapkan lewat kelas .dark pada <html> agar ringan tanpa media query JS berat */
-.dark {
-    color-scheme: dark;
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--color-bg-canvas);
+        color: var(--color-text-primary);
+        transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    .dark {
+        color-scheme: dark;
+    }
+
+    .dark body {
+        background-color: var(--color-dark-canvas);
+        color: var(--color-dark-text-primary);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* Subtle Paper Grid + Soft Aurora Backdrop */
+    .studify-paper-grid {
+        background-color: var(--color-bg-sidebar);
+        background-image:
+            radial-gradient(circle at 15% 18%, rgba(213, 184, 147, 0.28), transparent 42%),
+            radial-gradient(circle at 85% 22%, rgba(97, 120, 145, 0.16), transparent 40%),
+            radial-gradient(circle at 75% 85%, rgba(99, 32, 36, 0.08), transparent 40%),
+            radial-gradient(rgba(97, 120, 145, 0.14) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+    }
+
+    .dark .studify-paper-grid {
+        background-color: var(--color-dark-canvas);
+        background-image:
+            radial-gradient(circle at 15% 18%, rgba(97, 120, 145, 0.18), transparent 42%),
+            radial-gradient(circle at 85% 22%, rgba(213, 184, 147, 0.12), transparent 40%),
+            radial-gradient(circle at 75% 85%, rgba(99, 32, 36, 0.16), transparent 42%),
+            radial-gradient(rgba(213, 184, 147, 0.08) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+    }
+
+    .studify-aurora-canvas {
+        background-image:
+            radial-gradient(circle at 8% 5%, rgba(213, 184, 147, 0.16), transparent 36%),
+            radial-gradient(circle at 92% 10%, rgba(97, 120, 145, 0.12), transparent 34%),
+            radial-gradient(circle at 88% 90%, rgba(99, 32, 36, 0.05), transparent 36%);
+    }
+
+    .dark .studify-aurora-canvas {
+        background-image:
+            radial-gradient(circle at 8% 5%, rgba(97, 120, 145, 0.15), transparent 38%),
+            radial-gradient(circle at 92% 10%, rgba(213, 184, 147, 0.08), transparent 34%),
+            radial-gradient(circle at 88% 90%, rgba(99, 32, 36, 0.12), transparent 36%);
+    }
+
+    /* Animated Shimmer Accent Bar */
+    .studify-shimmer-bar {
+        background: linear-gradient(90deg, #25344f 0%, #617891 25%, #d5b893 50%, #6f4d38 75%, #632024 90%, #25344f 100%);
+        background-size: 200% 100%;
+        animation: studifyShimmer 7s ease-in-out infinite;
+    }
+
+    .dark .studify-shimmer-bar {
+        background: linear-gradient(90deg, #617891 0%, #d5b893 35%, #6f4d38 65%, #632024 85%, #617891 100%);
+        background-size: 200% 100%;
+        animation: studifyShimmer 7s ease-in-out infinite;
+    }
+
+    /* Decorative Slow Aurora Orb */
+    .studify-aurora-orb {
+        animation: studifyAuroraDrift 14s ease-in-out infinite;
+    }
+
+    /* Smooth Entrance & Stagger */
+    .studify-page-enter {
+        animation: studifyFadeUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .studify-reveal {
+        animation: studifyFadeUp 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .studify-delay-1 {
+        animation-delay: 60ms;
+    }
+
+    .studify-delay-2 {
+        animation-delay: 120ms;
+    }
+
+    .studify-delay-3 {
+        animation-delay: 180ms;
+    }
+
+    /* Loading Skeleton */
+    .studify-skeleton {
+        background: linear-gradient(90deg, rgba(223, 214, 201, 0.45) 25%, rgba(213, 184, 147, 0.4) 50%, rgba(223, 214, 201, 0.45) 75%);
+        background-size: 200% 100%;
+        animation: studifyShimmer 1.4s infinite linear;
+    }
+
+    .dark .studify-skeleton {
+        background: linear-gradient(90deg, rgba(59, 70, 85, 0.45) 25%, rgba(213, 184, 147, 0.25) 50%, rgba(59, 70, 85, 0.45) 75%);
+        background-size: 200% 100%;
+    }
+
+    /* Soft Light Sweep on Hover */
+    .studify-sweep-card {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .studify-sweep-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        transform: translateX(-110%) skewX(-18deg);
+        background: linear-gradient(90deg, transparent, rgba(213, 184, 147, 0.16), transparent);
+        transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+    }
+
+    .studify-sweep-card:hover::after {
+        transform: translateX(120%) skewX(-18deg);
+    }
+
+    /* Base & Multi-Color Cards */
+    .studify-card {
+        @apply rounded-2xl border border-border-subtle bg-white shadow-[0_2px_10px_-4px_rgba(37,52,79,0.06)] transition-all duration-200 dark:border-[#3B4655] dark:bg-[#293545] dark:shadow-[0_4px_14px_-4px_rgba(0,0,0,0.28)];
+    }
+
+    .studify-card-interactive {
+        @apply rounded-2xl border border-border-subtle bg-white shadow-[0_2px_10px_-4px_rgba(37,52,79,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D5B893] hover:shadow-[0_14px_28px_-12px_rgba(37,52,79,0.18)] dark:border-[#3B4655] dark:bg-[#293545] dark:hover:border-[#D5B893]/75 dark:hover:bg-[#2e3c4e] dark:hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)];
+    }
+
+    .studify-card-navy {
+        background: linear-gradient(145deg, #ffffff 0%, #f1f4f8 100%);
+        border-color: rgba(97, 120, 145, 0.32);
+    }
+    .dark .studify-card-navy {
+        background: linear-gradient(145deg, #293545 0%, #233044 100%);
+        border-color: rgba(97, 120, 145, 0.45);
+    }
+
+    .studify-card-tan {
+        background: linear-gradient(145deg, #ffffff 0%, #f7efe3 100%);
+        border-color: rgba(213, 184, 147, 0.55);
+    }
+    .dark .studify-card-tan {
+        background: linear-gradient(145deg, #293545 0%, #34302b 100%);
+        border-color: rgba(213, 184, 147, 0.38);
+    }
+
+    .studify-card-coffee {
+        background: linear-gradient(145deg, #ffffff 0%, #f5ece4 100%);
+        border-color: rgba(111, 77, 56, 0.3);
+    }
+    .dark .studify-card-coffee {
+        background: linear-gradient(145deg, #293545 0%, #352b2a 100%);
+        border-color: rgba(213, 184, 147, 0.32);
+    }
+
+    .studify-card-maroon {
+        background: linear-gradient(145deg, #ffffff 0%, #f7ecef 100%);
+        border-color: rgba(99, 32, 36, 0.25);
+    }
+    .dark .studify-card-maroon {
+        background: linear-gradient(145deg, #293545 0%, #38252c 100%);
+        border-color: rgba(226, 139, 143, 0.32);
+    }
+
+    .studify-aurora-hero {
+        background:
+            radial-gradient(circle at 90% 15%, rgba(213, 184, 147, 0.28), transparent 45%),
+            radial-gradient(circle at 12% 90%, rgba(97, 120, 145, 0.16), transparent 45%),
+            linear-gradient(135deg, #ffffff 0%, #f8f3eb 100%);
+    }
+
+    .dark .studify-aurora-hero {
+        background:
+            radial-gradient(circle at 90% 15%, rgba(213, 184, 147, 0.14), transparent 45%),
+            radial-gradient(circle at 12% 90%, rgba(99, 32, 36, 0.18), transparent 45%),
+            linear-gradient(135deg, #293545 0%, #202b3a 100%);
+    }
+
+    /* Buttons with Subtle Glow & Micro-interactions */
+    .studify-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-campus/40 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-dark-accent-campus/40;
+    }
+
+    .studify-btn-primary {
+        @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#25344F] to-[#324669] px-4 py-2 text-sm font-medium text-white shadow-[0_6px_16px_-6px_rgba(37,52,79,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-6px_rgba(37,52,79,0.6)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25344F]/40 disabled:cursor-not-allowed disabled:opacity-50 dark:from-[#D5B893] dark:to-[#c8a579] dark:text-[#171C26] dark:shadow-[0_6px_18px_-6px_rgba(213,184,147,0.45)] dark:hover:shadow-[0_10px_24px_-6px_rgba(213,184,147,0.55)] dark:focus-visible:ring-[#D5B893]/40;
+    }
+
+    .studify-btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-white px-3.5 py-2 text-sm font-medium text-text-primary transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D5B893] hover:bg-bg-surface-hover/50 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-campus/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#3B4655] dark:bg-[#293545] dark:text-[#F0EEF3] dark:hover:border-[#D5B893]/60 dark:hover:bg-[#324052];
+    }
+
+    .studify-btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-1.5 text-sm font-medium text-text-muted transition-all duration-150 hover:bg-bg-surface-hover hover:text-text-primary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-campus/30 dark:text-[#C7CED8] dark:hover:bg-[#324052] dark:hover:text-[#F0EEF3];
+    }
+
+    .studify-btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#632024] to-[#7a282d] px-4 py-2 text-sm font-medium text-white shadow-[0_6px_16px_-6px_rgba(99,32,36,0.5)] transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#632024]/40;
+    }
+
+    /* Form Controls */
+    .studify-label {
+        @apply mb-1.5 block text-xs font-semibold tracking-wide text-text-muted dark:text-[#C7CED8];
+    }
+
+    .studify-input {
+        @apply block w-full rounded-xl border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted/65 transition-all duration-150 focus:border-[#25344F] focus:outline-none focus:ring-3 focus:ring-[#25344F]/15 dark:border-[#3B4655] dark:bg-[#171C26] dark:text-[#F0EEF3] dark:placeholder:text-[#C7CED8]/55 dark:focus:border-[#D5B893] dark:focus:ring-[#D5B893]/20;
+    }
+
+    .studify-error {
+        @apply mt-1.5 text-xs font-medium text-status-danger dark:text-dark-status-danger;
+    }
+
+    /* Sidebar Navigation */
+    .studify-nav-item {
+        @apply flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-text-muted transition-all duration-150 hover:translate-x-0.5 hover:bg-bg-surface-hover/80 hover:text-text-primary dark:text-[#C7CED8] dark:hover:bg-[#293545]/75 dark:hover:text-[#F0EEF3];
+    }
+
+    .studify-nav-item-active {
+        @apply border-l-[3px] border-[#6F4D38] bg-gradient-to-r from-[#efe8dd] to-[#f8f4ee] text-[#25344F] shadow-[0_2px_10px_-3px_rgba(111,77,56,0.25)] hover:translate-x-0 dark:border-[#D5B893] dark:from-[#293545] dark:to-[#243040] dark:text-[#D5B893] dark:shadow-[0_2px_12px_-3px_rgba(213,184,147,0.2)];
+    }
+
+    /* Animated Progress Bar */
+    .studify-progress-track {
+        @apply h-2 w-full overflow-hidden rounded-full bg-bg-surface-hover dark:bg-[#171C26];
+    }
+
+    .studify-progress-fill {
+        @apply h-full rounded-full bg-gradient-to-r from-[#25344F] via-[#617891] to-[#6F4D38] transition-all duration-500 ease-out dark:from-[#D5B893] dark:to-[#b89263];
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .studify-page-enter,
+    .studify-reveal,
+    .studify-skeleton,
+    .studify-shimmer-bar,
+    .studify-aurora-orb {
+        animation: none !important;
+    }
+
+    .studify-sweep-card::after {
+        display: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
 }

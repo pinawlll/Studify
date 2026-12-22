@@ -9,37 +9,42 @@ use Illuminate\View\View;
 class SidebarComposer
 {
     /**
-     * Bind data to the view.
+     * Bind data navigasi sidebar untuk pengguna yang sedang login.
      */
     public function compose(View $view): void
     {
         $user = auth()->user();
-        
-        if (!$user) {
-            $view->with('sidebarData', []);
+
+        if (! $user) {
+            $view->with([
+                'pinnedCourses' => collect(),
+                'courses' => collect(),
+                'recentNotes' => collect(),
+            ]);
+
             return;
         }
 
-        // Eager-load dengan minimal query
-        $favorites = $user->favorites()->with('noteable')->get();
-        
-        $courses = Course::forUser($user)
-            ->with(['modules' => function ($q) {
-                $q->orderBy('order');
-            }, 'modules.notes' => function ($q) {
-                $q->limit(3);
-            }])
+        $pinnedCourses = Course::ownedBy($user)
+            ->where('is_archived', false)
+            ->where('is_pinned', true)
             ->orderBy('name')
-            ->get();
+            ->get(['id', 'name', 'icon_emoji']);
 
-        // 5 note terakhir dibuka
-        $recentNotes = $user->recentNotes()
-            ->with('course')
+        $courses = Course::ownedBy($user)
+            ->where('is_archived', false)
+            ->orderBy('name')
+            ->get(['id', 'name', 'code', 'icon_emoji', 'color_tag']);
+
+        $recentNotes = Note::ownedBy($user)
+            ->where('is_archived', false)
+            ->whereNotNull('last_opened_at')
+            ->latest('last_opened_at')
             ->limit(5)
-            ->get();
+            ->get(['id', 'course_id', 'title', 'icon_emoji']);
 
         $view->with([
-            'favorites' => $favorites,
+            'pinnedCourses' => $pinnedCourses,
             'courses' => $courses,
             'recentNotes' => $recentNotes,
         ]);

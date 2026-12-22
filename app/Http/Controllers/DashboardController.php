@@ -2,16 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\DashboardService;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     /**
-     * Tampilkan dashboard ringkasan akademik.
-     * Placeholder Fase 2 — logika agregasi penuh diimplementasikan pada Fase 8 (FR-03).
+     * Tampilkan dashboard ringkasan akademik pengguna yang sedang login.
      */
-    public function index(Request $request): \Illuminate\View\View
+    public function index(Request $request, DashboardService $dashboardService): View
     {
-        return view('dashboard.index', ['user' => $request->user()]);
+        $user = $request->user();
+        $summary = $dashboardService->getSummaryForUser($user);
+
+        return view('dashboard.index', [
+            'user' => $user,
+            ...$summary,
+        ]);
     }
 }
