@@ -6,7 +6,7 @@
     $sizeClass = match ($variant) {
         'full' => 'mx-auto block h-auto w-full max-w-[280px] sm:max-w-[360px]',
         'mark' => 'block h-auto w-full max-w-[150px] sm:max-w-[180px]',
-        default => 'block h-auto w-full max-w-[185px]',
+        default => 'block h-auto w-[172px] max-w-none',
     };
 @endphp
 

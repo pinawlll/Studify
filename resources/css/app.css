@@ -302,13 +302,277 @@
         @apply mt-1.5 text-xs font-medium text-status-danger dark:text-dark-status-danger;
     }
 
-    /* Sidebar Navigation */
-    .studify-nav-item {
-        @apply flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-text-muted transition-all duration-150 hover:translate-x-0.5 hover:bg-bg-surface-hover/80 hover:text-text-primary dark:text-[#C7CED8] dark:hover:bg-[#293545]/75 dark:hover:text-[#F0EEF3];
+    /* Sidebar Navigation — Luxury Academic Workspace */
+    .studify-sidebar {
+        width: 280px;
+        max-width: 85vw;
+        border-right: 1px solid #e6dccf;
+        background: linear-gradient(180deg, #f8f4ed 0%, #f4efe6 100%);
+        box-shadow: 12px 0 36px -30px rgba(37, 52, 79, 0.38);
+        transition:
+            width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 240ms ease,
+            border-color 240ms ease;
     }
 
-    .studify-nav-item-active {
-        @apply border-l-[3px] border-[#6F4D38] bg-gradient-to-r from-[#efe8dd] to-[#f8f4ee] text-[#25344F] shadow-[0_2px_10px_-3px_rgba(111,77,56,0.25)] hover:translate-x-0 dark:border-[#D5B893] dark:from-[#293545] dark:to-[#243040] dark:text-[#D5B893] dark:shadow-[0_2px_12px_-3px_rgba(213,184,147,0.2)];
+    .dark .studify-sidebar {
+        border-right-color: #2b3849;
+        background: linear-gradient(180deg, #1c2634 0%, #19222f 100%);
+        box-shadow: 12px 0 36px -28px rgba(0, 0, 0, 0.55);
+    }
+
+    .studify-sidebar-header {
+        border-bottom: 1px solid rgba(111, 77, 56, 0.1);
+    }
+
+    .dark .studify-sidebar-header {
+        border-bottom-color: rgba(213, 184, 147, 0.1);
+    }
+
+    .studify-sidebar-footer {
+        border-top: 1px solid rgba(111, 77, 56, 0.1);
+    }
+
+    .dark .studify-sidebar-footer {
+        border-top-color: rgba(213, 184, 147, 0.1);
+    }
+
+    .studify-sidebar-brand-crop img {
+        transition: opacity 200ms ease;
+    }
+
+    .dark .studify-sidebar-brand-crop img {
+        filter: brightness(0) invert(1);
+        opacity: 0.92;
+    }
+
+    .studify-sidebar-section-label {
+        color: #8a745f;
+    }
+
+    .dark .studify-sidebar-section-label {
+        color: rgba(213, 184, 147, 0.68);
+    }
+
+    .studify-sidebar-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(97, 120, 145, 0.25) transparent;
+    }
+
+    .studify-sidebar-scroll::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .studify-sidebar-scroll::-webkit-scrollbar-thumb {
+        border-radius: 9999px;
+        background-color: rgba(97, 120, 145, 0.25);
+    }
+
+    .dark .studify-sidebar-scroll {
+        scrollbar-color: rgba(213, 184, 147, 0.18) transparent;
+    }
+
+    .dark .studify-sidebar-scroll::-webkit-scrollbar-thumb {
+        background-color: rgba(213, 184, 147, 0.18);
+    }
+
+    .studify-nav-item {
+        position: relative;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 0.75rem;
+        border-radius: 0.875rem;
+        padding: 0.25rem 0.625rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-weight: 500;
+        letter-spacing: -0.005em;
+        color: #4d6078;
+        text-decoration: none;
+        transition:
+            background-color 200ms ease,
+            color 200ms ease,
+            box-shadow 200ms ease;
+    }
+
+    .studify-nav-item:hover {
+        background-color: rgba(213, 184, 147, 0.14);
+        color: #25344f;
+    }
+
+    .dark .studify-nav-item {
+        color: #c7ced8;
+    }
+
+    .dark .studify-nav-item:hover {
+        background-color: rgba(213, 184, 147, 0.08);
+        color: #f0eef3;
+    }
+
+    .studify-nav-icon {
+        display: inline-flex;
+        height: 2.25rem;
+        width: 2.25rem;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.75rem;
+        background-color: rgba(97, 120, 145, 0.09);
+        color: #52677f;
+        transition:
+            background-color 200ms ease,
+            color 200ms ease,
+            box-shadow 200ms ease;
+    }
+
+    .studify-nav-icon svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    .dark .studify-nav-icon {
+        background-color: rgba(255, 255, 255, 0.045);
+        color: #a9b6c7;
+    }
+
+    .studify-nav-item:hover .studify-nav-icon {
+        background-color: rgba(213, 184, 147, 0.26);
+        color: #6f4d38;
+    }
+
+    .dark .studify-nav-item:hover .studify-nav-icon {
+        background-color: rgba(213, 184, 147, 0.14);
+        color: #d5b893;
+    }
+
+    .studify-nav-item-active,
+    .studify-nav-item-active:hover {
+        background-color: rgba(213, 184, 147, 0.2);
+        color: #25344f;
+        box-shadow:
+            inset 0 0 0 1px rgba(213, 184, 147, 0.32),
+            0 4px 12px -10px rgba(37, 52, 79, 0.35);
+    }
+
+    .dark .studify-nav-item-active,
+    .dark .studify-nav-item-active:hover {
+        background-color: rgba(213, 184, 147, 0.1);
+        color: #f4efe6;
+        box-shadow:
+            inset 0 0 0 1px rgba(213, 184, 147, 0.2),
+            0 4px 14px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    .studify-nav-item-active::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 2px;
+        height: 1.25rem;
+        transform: translateY(-50%);
+        border-radius: 9999px;
+        background-color: #6f4d38;
+    }
+
+    .dark .studify-nav-item-active::before {
+        background-color: #d5b893;
+    }
+
+    .studify-nav-item-active .studify-nav-icon,
+    .studify-nav-item-active:hover .studify-nav-icon {
+        background-color: rgba(111, 77, 56, 0.12);
+        color: #6f4d38;
+    }
+
+    .dark .studify-nav-item-active .studify-nav-icon,
+    .dark .studify-nav-item-active:hover .studify-nav-icon {
+        background-color: rgba(213, 184, 147, 0.16);
+        color: #d5b893;
+    }
+
+    .studify-nav-item:focus-visible {
+        outline: 2px solid #6f4d38;
+        outline-offset: 2px;
+    }
+
+    .dark .studify-nav-item:focus-visible {
+        outline-color: #d5b893;
+    }
+
+    .studify-nav-item-disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+    }
+
+    .studify-nav-item-disabled:hover {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .studify-nav-badge {
+        border-radius: 9999px;
+        border: 1px solid rgba(213, 184, 147, 0.45);
+        background-color: rgba(213, 184, 147, 0.1);
+        padding: 0.0625rem 0.4375rem;
+        font-size: 0.625rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #6f4d38;
+    }
+
+    .dark .studify-nav-badge {
+        border-color: rgba(213, 184, 147, 0.3);
+        background-color: rgba(213, 184, 147, 0.08);
+        color: #d5b893;
+    }
+
+    .studify-sidebar-tooltip {
+        border: 1px solid rgba(213, 184, 147, 0.28);
+        background-color: #25344f;
+        color: #f8f4ed;
+        box-shadow: 0 12px 28px -14px rgba(37, 52, 79, 0.55);
+    }
+
+    .dark .studify-sidebar-tooltip {
+        border-color: rgba(213, 184, 147, 0.45);
+        background-color: #f4efe6;
+        color: #25344f;
+        box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (min-width: 1024px) {
+        .studify-sidebar {
+            width: 272px;
+        }
+
+        .studify-sidebar.is-collapsed {
+            width: 76px;
+        }
+
+        .studify-sidebar.is-collapsed .studify-sidebar-header {
+            padding-right: 0.75rem;
+            padding-left: 0.75rem;
+        }
+
+        .studify-sidebar.is-collapsed .studify-sidebar-brand-crop {
+            width: 52px;
+        }
+
+        .studify-sidebar.is-collapsed .studify-sidebar-section-label,
+        .studify-sidebar.is-collapsed .studify-nav-label,
+        .studify-sidebar.is-collapsed .studify-nav-badge {
+            display: none;
+        }
+
+        .studify-sidebar.is-collapsed .studify-nav-item {
+            justify-content: center;
+            gap: 0;
+            padding-right: 0;
+            padding-left: 0;
+        }
     }
 
     /* Animated Progress Bar */
